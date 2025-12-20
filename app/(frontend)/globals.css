@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Correctifs Swiper (Carrousel) --- */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 20px !important;
+    font-weight: bold;
+    color: #7A0019;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #7A0019 !important;
+}
+
+/* --- Sécurité Images --- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ajoutez ceci dans votre fichier CSS global si ce n'est pas déjà présent */
+.sticky-sidebar {
+    position: -webkit-sticky; /* Safari */
+    position: sticky;
+    top: 20px; /* La sidebar collera à 20px du haut de la fenêtre */
+    z-index: 2;
+    /* Pour que sticky fonctionne, le parent doit avoir une hauteur définie ou être en flex */
+}
+
+/* Add/Update these in your main CSS file */
+:root {
+    --color-brand: #7A0019 !important; /* Acropole Red */
+    --color-brand-2: #7A0019 !important; /* Darker Red for hover */
+}
+
+/* Force specific elements to use the red color */
+.text-brand { color: #7A0019 !important; }
+.bg-brand { background-color: #7A0019 !important; }
+.search-style-2 form button { background-color: #7A0019 !important; }
+.categories-button-active { background-color: #7A0019 !important; }
+.main-menu > nav > ul > li > a.active { color: #7A0019 !important; }
+.header-action-icon-2 span.pro-count { background-color: #7A0019 !important; }

@@ -1,0 +1,217 @@
+nest-shop/
+├── .env                    # Clés API (Stripe, Cloudinary, MongoDB/Postgres, NextAuth)
+├── .eslintrc.json          # Règles de qualité de code
+├── .gitignore              # Fichiers ignorés par Git
+├── middleware.ts           # Protection des routes (Redirection Admin vs Client)
+├── next.config.mjs         # Config Next.js (Images domains, etc.)
+├── package.json            # Dépendances (Swiper, Recharts, React-Hook-Form...)
+├── postcss.config.js       # Config Tailwind
+├── tailwind.config.ts      # Config Couleurs Nest Mart
+├── tsconfig.json           # Config TypeScript
+│
+├── public/                 # ASSETS STATIQUES (Accessibles via /assets/...)
+│   ├── assets/
+│   │   ├── css/            # CSS Legacy (main.css pour le style global)
+│   │   ├── fonts/          # Polices d'icônes
+│   │   └── imgs/           # Toutes les images du template
+│   │       ├── banner/
+│   │       ├── blog/
+│   │       ├── category/
+│   │       ├── page/
+│   │       ├── products/
+│   │       ├── slider/
+│   │       ├── theme/      # Logos, favicons, icônes paiement
+│   │       └── vendor/     # Photos des boutiques vendeurs
+│
+└── src/
+    ├── actions/            # SERVER ACTIONS (Logique Backend)
+    │   ├── auth.ts         # Login, Register, Logout
+    │   ├── cart.ts         # Ajouter/Supprimer du panier
+    │   ├── checkout.ts     # Paiement Stripe/PayPal
+    │   ├── dashboard.ts    # Données stats Admin
+    │   ├── products.ts     # Création/Édition produits
+    │   └── user.ts         # Mise à jour profil
+    │
+    ├── app/                # ROUTING (App Router)
+    │   │
+    │   ├── (auth)/         # GROUPE AUTHENTIFICATION (Layout Centré)
+    │   │   ├── layout.tsx  # Layout spécifique (sans header/footer)
+    │   │   ├── login/
+    │   │   │   └── page.tsx
+    │   │   ├── register/
+    │   │   │   └── page.tsx
+    │   │   └── forgot-password/
+    │   │       └── page.tsx
+    │   │
+    │   ├── (dashboard)/    # GROUPE ADMIN & VENDEUR (Layout avec Sidebar)
+    │   │   ├── layout.tsx  # Contient <Sidebar /> et <TopBar />
+    │   │   ├── page.tsx    # Redirection intelligente (/dashboard/home)
+    │   │   │
+    │   │   ├── home/       # Vue d'ensemble (Stats)
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── products/   # Gestion Produits
+    │   │   │   ├── page.tsx        # Liste des produits (Tableau)
+    │   │   │   ├── add/            # Formulaire création
+    │   │   │   │   └── page.tsx
+    │   │   │   └── [id]/           # Édition produit
+    │   │   │       └── page.tsx
+    │   │   │
+    │   │   ├── orders/     # Gestion Commandes
+    │   │   │   ├── page.tsx        # Liste commandes
+    │   │   │   └── [id]/           # Détail commande & Facture
+    │   │   │       └── page.tsx
+    │   │   │
+    │   │   ├── customers/  # Liste Clients (Admin seulement)
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── sellers/    # Liste Vendeurs (Admin seulement)
+    │   │   │   ├── page.tsx        # Liste et validation
+    │   │   │   └── [id]/           # Détail vendeur
+    │   │   │       └── page.tsx
+    │   │   │
+    │   │   ├── transactions/ # Portefeuille & Paiements
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── reviews/    # Modération des avis
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── coupons/    # Codes Promo
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── chat/       # Messagerie temps réel
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   └── settings/   # Paramètres Boutique (Logo, Nom...)
+    │   │       └── page.tsx
+    │   │
+    │   ├── (store)/        # GROUPE BOUTIQUE CLIENT (Layout Nest Classique)
+    │   │   ├── layout.tsx  # <Header /> + children + <Footer />
+    │   │   │
+    │   │   ├── page.tsx    # HOME 1 (Page d'accueil principale)
+    │   │   │
+    │   │   ├── about/      # Page À Propos
+    │   │   │   └── page.tsx
+    │   │   ├── contact/    # Page Contact
+    │   │   │   └── page.tsx
+    │   │   ├── privacy-policy/
+    │   │   │   └── page.tsx
+    │   │   │
+    │   │   ├── shop/       # Navigation Catalogue
+    │   │   │   ├── page.tsx        # Grille produits avec filtres
+    │   │   │   ├── [slug]/         # Page Détail Produit
+    │   │   │   │   └── page.tsx
+    │   │   │   ├── cart/           # Panier
+    │   │   │   │   └── page.tsx
+    │   │   │   ├── checkout/       # Paiement
+    │   │   │   │   └── page.tsx
+    │   │   │   ├── wishlist/       # Liste de souhaits
+    │   │   │   │   └── page.tsx
+    │   │   │   └── compare/        # Comparateur
+    │   │   │       └── page.tsx
+    │   │   │
+    │   │   ├── account/    # Espace Client
+    │   │   │   ├── layout.tsx      # Sidebar navigation compte
+    │   │   │   ├── page.tsx        # Dashboard client
+    │   │   │   ├── orders/         # Historique commandes
+    │   │   │   │   └── page.tsx
+    │   │   │   ├── address/        # Adresses livraison
+    │   │   │   │   └── page.tsx
+    │   │   │   └── settings/       # Mot de passe / Email
+    │   │   │       └── page.tsx
+    │   │   │
+    │   │   └── vendors/    # Liste des boutiques
+    │   │       ├── page.tsx        # Liste grille
+    │   │       └── [id]/           # Page profil d'un vendeur
+    │   │           └── page.tsx
+    │   │
+    │   ├── api/            # API ROUTES (Webhooks, Upload)
+    │   │   ├── auth/[...nextauth]/route.ts
+    │   │   ├── stripe/webhook/route.ts
+    │   │   └── upload/route.ts
+    │   │
+    │   ├── globals.css     # Import CSS Legacy + Tailwind
+    │   ├── layout.tsx      # Root Layout (Providers: Redux, Toast...)
+    │   └── not-found.tsx   # Page 404 Custom (Design Nest)
+    │
+    ├── components/         # BIBLIOTHÈQUE DE COMPOSANTS
+    │   │
+    │   ├── admin/          # Composants du Dashboard
+    │   │   ├── Sidebar.tsx
+    │   │   ├── Header.tsx
+    │   │   ├── StatCard.tsx        # Carte stat (ventes, revenus)
+    │   │   ├── RevenueChart.tsx    # Graphique (Recharts)
+    │   │   ├── ProductTable.tsx
+    │   │   ├── OrderTable.tsx
+    │   │   └── ImageUploader.tsx   # Zone dropzone pour images
+    │   │
+    │   ├── store/          # Composants du Front-Office
+    │   │   ├── home/
+    │   │   │   ├── HeroSlider.tsx      # (SwiperJS)
+    │   │   │   ├── CategorySlider.tsx  # (SwiperJS)
+    │   │   │   ├── Banners.tsx
+    │   │   │   ├── BestSells.tsx       # (SwiperJS)
+    │   │   │   ├── DealsSection.tsx    # (React-Countdown)
+    │   │   │   ├── FeatureIcons.tsx
+    │   │   │   └── Newsletter.tsx
+    │   │   ├── product/
+    │   │   │   ├── ProductCard.tsx     # La carte produit standard
+    │   │   │   ├── ProductImages.tsx   # Galerie photo détail
+    │   │   │   ├── ProductInfo.tsx     # Prix, titre, ajout panier
+    │   │   │   ├── ProductTabs.tsx     # Description, Avis
+    │   │   │   └── RelatedProducts.tsx
+    │   │   ├── shop/
+    │   │   │   ├── FilterSidebar.tsx   # Filtres prix/catégorie
+    │   │   │   ├── SortBar.tsx         # Barre de tri
+    │   │   │   └── QuickViewModal.tsx  # Popup aperçu
+    │   │   ├── layout/
+    │   │   │   ├── Header.tsx          # Le gros header complexe
+    │   │   │   ├── HeaderTop.tsx
+    │   │   │   ├── HeaderMiddle.tsx
+    │   │   │   ├── HeaderBottom.tsx
+    │   │   │   ├── Footer.tsx
+    │   │   │   └── MobileMenu.tsx      # Menu latéral mobile
+    │   │   └── cart/
+    │   │       ├── CartItem.tsx
+    │   │       └── MiniCart.tsx        # Dropdown panier dans header
+    │   │
+    │   ├── ui/             # Composants atomiques (Design System)
+    │   │   ├── Button.tsx
+    │   │   ├── Input.tsx
+    │   │   ├── Select.tsx
+    │   │   ├── Checkbox.tsx
+    │   │   ├── Badge.tsx           # Label (Hot, Sale)
+    │   │   ├── Rating.tsx          # Étoiles (Star rating)
+    │   │   ├── Pagination.tsx
+    │   │   ├── Breadcrumb.tsx
+    │   │   ├── Modal.tsx
+    │   │   └── Spinner.tsx
+    │   │
+    │   └── providers/      # Contextes globaux
+    │       ├── AuthProvider.tsx
+    │       ├── ReduxProvider.tsx
+    │       └── ToastProvider.tsx   # Notifications (React-Hot-Toast)
+    │
+    ├── hooks/              # Logique réutilisable
+    │   ├── useCart.ts
+    │   ├── useWishlist.ts
+    │   ├── useClickOutside.ts
+    │   └── useWindowSize.ts
+    │
+    ├── lib/                # Configuration et Outils
+    │   ├── db.ts           # Connexion DB (Prisma/Mongoose)
+    │   ├── utils.ts        # Helper classes (clsx/tailwind-merge)
+    │   ├── constants.ts    # Menus, Textes fixes
+    │   ├── format.ts       # Formatage Prix/Date
+    │   └── auth.ts         # Config NextAuth
+    │
+    ├── store/              # Gestion d'état (Redux Toolkit)
+    │   ├── store.ts
+    │   ├── cartSlice.ts
+    │   ├── wishlistSlice.ts
+    │   └── uiSlice.ts      # État des modales/menus
+    │
+    └── types/              # Types TypeScript
+        ├── index.ts
+        ├── product.ts
+        └── user.ts
